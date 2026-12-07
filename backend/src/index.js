@@ -24,7 +24,7 @@ app.use(cors({
     if (allowed.includes(origin) || origin.endsWith('.railway.app')) {
       return callback(null, true);
     }
-    return callback(null, true); // allow all for now
+    return callback(new Error('Not allowed by CORS'));
   },
   credentials: true,
   methods: ['GET','POST','PUT','PATCH','DELETE','OPTIONS'],
@@ -65,8 +65,10 @@ app.use((err, req, res, next) => {
   });
 });
 
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 5001;
+
 app.listen(PORT, () =>
-  console.log(`🚀 TeamFlow API running on port ${PORT} [${process.env.NODE_ENV || 'development'}]`));
+  console.log(`🚀 TeamFlow API running on port ${PORT} [${process.env.NODE_ENV || 'development'}]`)
+);
 
 module.exports = app;
