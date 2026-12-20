@@ -17,3 +17,5 @@ dist/
 
 # Temporary files
 .kiro_tmp/
+.vercel
+.env*
