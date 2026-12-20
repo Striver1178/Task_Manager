@@ -25,15 +25,19 @@ const allowedOrigins = [
 // Security
 app.use(helmet());
 
-// CORS
+// CORS configuration
 app.use(cors({
   origin: function (origin, callback) {
-    if (!origin) return callback(null, true);
+    // Allow requests without an Origin header (e.g. curl)
+    if (!origin) {
+      return callback(null, true);
+    }
 
-    if (
+    const isAllowed =
       allowedOrigins.includes(origin) ||
-      origin.endsWith('.railway.app')
-    ) {
+      /^https:\/\/task-manager-[a-z0-9-]+-aman-singhs-projects-fcd9d6fa\.vercel\.app$/.test(origin);
+
+    if (isAllowed) {
       return callback(null, true);
     }
 
@@ -107,6 +111,7 @@ app.use((err, req, res, next) => {
 // Local development server only
 if (process.env.NODE_ENV !== 'production') {
   const PORT = process.env.PORT || 5001;
+
   app.listen(PORT, () => {
     console.log(`TeamFlow API running on port ${PORT}`);
   });
